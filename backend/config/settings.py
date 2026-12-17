@@ -91,11 +91,11 @@ TEMPLATES = [
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": os.getenv("MYSQL_DATABASE", "lux_hotel"),
-        "USER": os.getenv("MYSQL_USER", "root"),
-        "PASSWORD": os.getenv("MYSQL_PASSWORD", "1234"),
-        "HOST": os.getenv("MYSQL_HOST", "127.0.0.1"),
-        "PORT": os.getenv("MYSQL_PORT", "3306"),
+        "NAME": os.getenv("MYSQL_DATABASE", "defaultdb"),
+        "USER": os.getenv("MYSQL_USER", "avnadmin"),
+        "PASSWORD": os.getenv("MYSQL_PASSWORD", "AVNS_VFV0TevAlJxkAHXRgti"),
+        "HOST": os.getenv("MYSQL_HOST", "mysql-f4e8150-vigneshwaran-cae5.e.aivencloud.com"),
+        "PORT": os.getenv("MYSQL_PORT", "15798"),
         "OPTIONS": {"charset": "utf8mb4"},
     }
 }
