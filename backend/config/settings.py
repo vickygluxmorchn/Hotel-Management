@@ -93,7 +93,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.mysql",
         "NAME": os.getenv("MYSQL_DATABASE", "defaultdb"),
         "USER": os.getenv("MYSQL_USER", "avnadmin"),
-        "PASSWORD": os.getenv("MYSQL_PASSWORD", "AVNS_VFV0TevAlJxkAHXRgti"),
+        "PASSWORD": os.getenv("MYSQL_PASSWORD", " "),
         "HOST": os.getenv("MYSQL_HOST", "mysql-f4e8150-vigneshwaran-cae5.e.aivencloud.com"),
         "PORT": os.getenv("MYSQL_PORT", "15798"),
         "OPTIONS": {"charset": "utf8mb4"},
