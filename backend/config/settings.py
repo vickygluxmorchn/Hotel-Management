@@ -1,4 +1,5 @@
 import os
+import tempfile
 from datetime import timedelta
 from pathlib import Path
 
@@ -95,7 +96,7 @@ _MYSQL_OPTIONS = {"charset": "utf8mb4"}
 if os.getenv("MYSQL_SSL", "1") == "1":
     _ca_pem = os.getenv("MYSQL_SSL_CA", "").replace("\\n", "\n").strip()
     if _ca_pem:
-        _ca_path = Path("/tmp/mysql-ca.pem")
+        _ca_path = Path(tempfile.gettempdir()) / "mysql-ca.pem"
         _ca_path.write_text(_ca_pem + "\n", encoding="utf-8")
         _MYSQL_OPTIONS.update({"ssl_ca": str(_ca_path), "ssl_verify_cert": True, "ssl_verify_identity": True})
     else:
