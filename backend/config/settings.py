@@ -87,16 +87,29 @@ TEMPLATES = [
     },
 ]
 
-# MySQL only. Never SQLite here: Vercel and Render cannot keep SQLite files.
+# ---- MySQL database ----
+# Aiven and other hosted MySQL servers require encrypted connections.
+# MYSQL_SSL=1 (default) turns TLS on. Paste the CA certificate from the provider
+# into MYSQL_SSL_CA to verify the server; without it, traffic is encrypted but not verified.
+_MYSQL_OPTIONS = {"charset": "utf8mb4"}
+if os.getenv("MYSQL_SSL", "1") == "1":
+    _ca_pem = os.getenv("MYSQL_SSL_CA", "").replace("\\n", "\n").strip()
+    if _ca_pem:
+        _ca_path = Path("/tmp/mysql-ca.pem")
+        _ca_path.write_text(_ca_pem + "\n", encoding="utf-8")
+        _MYSQL_OPTIONS.update({"ssl_ca": str(_ca_path), "ssl_verify_cert": True, "ssl_verify_identity": True})
+    else:
+        _MYSQL_OPTIONS.update({"ssl_verify_cert": False})
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
         "NAME": os.getenv("MYSQL_DATABASE", "lux_hotel"),
         "USER": os.getenv("MYSQL_USER", "root"),
-        "PASSWORD": os.getenv("MYSQL_PASSWORD", " "),
+        "PASSWORD": os.getenv("MYSQL_PASSWORD", ""),
         "HOST": os.getenv("MYSQL_HOST", "127.0.0.1"),
         "PORT": os.getenv("MYSQL_PORT", "3306"),
-        "OPTIONS": {"charset": "utf8mb4"},
+        "OPTIONS": _MYSQL_OPTIONS,
     }
 }
 
